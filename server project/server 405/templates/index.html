@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client-Server App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 15px;
+            background: #f8f9fa;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #4facfe;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .messages {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+        }
+
+        .message {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #4facfe;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .username {
+            font-weight: 600;
+            color: #4facfe;
+        }
+
+        .timestamp {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .message-text {
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .users-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .user-card {
+            padding: 15px;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid #e1e5e9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-details h3 {
+            color: #4facfe;
+            margin-bottom: 5px;
+        }
+
+        .user-email {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e8f5e8;
+            color: #2d5a2d;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #d63031;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #d63031;
+        }
+
+        .success {
+            background: #e8f5e8;
+            color: #2d5a2d;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2d5a2d;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Client-Server App</h1>
+            <p>Connect your phone to your laptop server</p>
+        </div>
+
+        <div class="content">
+            <!-- User Management Section -->
+            <div class="section">
+                <h2>👤 User Management</h2>
+                <div id="userForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="Enter email">
+                    </div>
+                    <button class="btn" onclick="createUser()">Create User</button>
+                </div>
+                <div id="userMessage"></div>
+            </div>
+
+            <!-- Users List Section -->
+            <div class="section">
+                <h2>👥 Users</h2>
+                <button class="btn btn-secondary" onclick="loadUsers()">Refresh Users</button>
+                <div id="usersList" class="users-list">
+                    <div class="loading">Click "Refresh Users" to load users</div>
+                </div>
+            </div>
+
+            <!-- Messaging Section -->
+            <div class="section">
+                <h2>💬 Send Message</h2>
+                <div class="form-group">
+                    <label for="userId">User ID:</label>
+                    <input type="number" id="userId" placeholder="Enter user ID">
+                </div>
+                <div class="form-group">
+                    <label for="messageText">Message:</label>
+                    <textarea id="messageText" rows="3" placeholder="Enter your message"></textarea>
+                </div>
+                <button class="btn" onclick="sendMessage()">Send Message</button>
+                <div id="messageFormMessage"></div>
+            </div>
+
+            <!-- Messages Display Section -->
+            <div class="section">
+                <h2>📨 Messages</h2>
+                <button class="btn btn-secondary" onclick="loadMessages()">Refresh Messages</button>
+                <div id="messagesList" class="messages">
+                    <div class="loading">Click "Refresh Messages" to load messages</div>
+                </div>
+            </div>
+
+            <!-- Connection Status -->
+            <div class="section">
+                <h2>🔌 Connection Status</h2>
+                <button class="btn btn-secondary" onclick="checkHealth()">Check Health</button>
+                <div id="healthStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Update this with your laptop's IP address
+        const SERVER_URL = 'http://192.168.1.100:5000'; // Change this to your laptop's IP
+        
+        // Utility functions
+        function showMessage(elementId, message, type = 'success') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="${type}">${message}</div>`;
+            setTimeout(() => {
+                element.innerHTML = '';
+            }, 5000);
+        }
+
+        function formatTimestamp(timestamp) {
+            return new Date(timestamp).toLocaleString();
+        }
+
+        // API functions
+        async function makeRequest(url, options = {}) {
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('Request failed:', error);
+                throw error;
+            }
+        }
+
+        // User management
+        async function createUser() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            if (!username || !email) {
+                showMessage('userMessage', 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            try {
+                const result = await makeRequest(`${SERVER_URL}/api/users`, {
+                    method: 'POST',
+                    body: JSON.stringify({ username, email })
+                });
+                
+                if (result.status === 'success') {
+                    showMessage('userMessage', `User created successfully! User ID: ${result.user_id}`);
+                    document.getElementById('username').value = '';
+                    document.getElementById('email').value = '';
+                    loadUsers(); // Refresh users list
+                } else {
+                    showMessage('userMessage', result.error || 'Failed to create user', 'error');
+                }
+            } catch (error) {
+                showMessage('userMessage', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadUsers() {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '<div class="loading">Loading users...</div>';
+            
+            try {
+                const result = await makeRequest(`${SERVER_URL}/api/users`);
+                
+                if (result.status === 'success' && result.users.length > 0) {
+                    usersList.innerHTML = result.users.map(user => `
+                        <div class="user-card">
+                            <div class="user-info">
+                                <div class="user-details">
+                                    <h3>${user.username}</h3>
+                                    <div class="user-email">${user.email}</div>
+                                </div>
+                                <div class="status">ID: ${user.id}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    usersList.innerHTML = '<div class="loading">No users found</div>';
+                }
+            } catch (error) {
+                usersList.innerHTML = `<div class="error">Error loading users: ${error.message}</div>`;
+            }
+        }
+
+        // Messaging
+        async function sendMessage() {
+            const userId = document.getElementById('userId').value.trim();
+            const messageText = document.getElementById('messageText').value.trim();
+            
+            if (!userId || !messageText) {
+                showMessage('messageFormMessage', 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            try {
+                const result = await makeRequest(`${SERVER_URL}/api/messages`, {
+                    method: 'POST',
+                    body: JSON.stringify({ user_id: parseInt(userId), message: messageText })
+                });
+                
+                if (result.status === 'success') {
+                    showMessage('messageFormMessage', 'Message sent successfully!');
+                    document.getElementById('messageText').value = '';
+                    loadMessages(); // Refresh messages
+                } else {
+                    showMessage('messageFormMessage', result.error || 'Failed to send message', 'error');
+                }
+            } catch (error) {
+                showMessage('messageFormMessage', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadMessages() {
+            const messagesList = document.getElementById('messagesList');
+            messagesList.innerHTML = '<div class="loading">Loading messages...</div>';
+            
+            try {
+                const result = await makeRequest(`${SERVER_URL}/api/messages`);
+                
+                if (result.status === 'success' && result.messages.length > 0) {
+                    messagesList.innerHTML = result.messages.map(message => `
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="username">${message.username}</span>
+                                <span class="timestamp">${formatTimestamp(message.created_at)}</span>
+                            </div>
+                            <div class="message-text">${message.message}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    messagesList.innerHTML = '<div class="loading">No messages found</div>';
+                }
+            } catch (error) {
+                messagesList.innerHTML = `<div class="error">Error loading messages: ${error.message}</div>`;
+            }
+        }
+
+        // Health check
+        async function checkHealth() {
+            const healthStatus = document.getElementById('healthStatus');
+            healthStatus.innerHTML = '<div class="loading">Checking server health...</div>';
+            
+            try {
+                const result = await makeRequest(`${SERVER_URL}/api/health`);
+                
+                if (result.status === 'healthy') {
+                    healthStatus.innerHTML = `
+                        <div class="success">
+                            ✅ Server is healthy<br>
+                            🗄️ Database: ${result.database}
+                        </div>
+                    `;
+                } else {
+                    healthStatus.innerHTML = `<div class="error">❌ Server is unhealthy</div>`;
+                }
+            } catch (error) {
+                healthStatus.innerHTML = `<div class="error">❌ Cannot connect to server: ${error.message}</div>`;
+            }
+        }
+
+        // Auto-load data on page load
+        window.onload = function() {
+            loadUsers();
+            loadMessages();
+            checkHealth();
+        };
+    </script>
+</body>
+</html>

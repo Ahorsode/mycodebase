@@ -1,0 +1,13 @@
+{
+    "name": "customer-management-system",
+    "version": "1.0.0",
+    "description": "A desktop application for managing customer information",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "dependencies": {
+        "electron": "^25.0.0",
+        "mysql2": "^3.6.0"
+    }
+}

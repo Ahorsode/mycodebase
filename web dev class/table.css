@@ -1,0 +1,18 @@
+table{
+    border: 2px solid black;
+    border-collapse: collapse;
+}
+.who{
+    background-color: #ccd1d3;
+    text-transform: uppercase;
+    align-items: center;
+}
+th, td{
+    border: 2px solid black;
+    padding: 10px;
+    text-align: center;
+}
+fieldset{
+    text-align: center;
+
+}

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Events - System Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .test-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #ddd;
+        }
+        
+        .test-item.pass {
+            border-left-color: #4caf50;
+            background: #f1f8f4;
+        }
+        
+        .test-item.fail {
+            border-left-color: #f44336;
+            background: #fef1f0;
+        }
+        
+        .test-item.pending {
+            border-left-color: #ff9800;
+            background: #fff8e1;
+        }
+        
+        .status {
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 60px;
+        }
+        
+        .status.pass { color: #4caf50; }
+        .status.fail { color: #f44336; }
+        .status.pending { color: #ff9800; }
+        
+        .test-name {
+            flex: 1;
+            color: #333;
+        }
+        
+        .test-details {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            padding-left: 75px;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .summary {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .summary h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .response-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Prestige Events - System Test</h1>
+        <p class="subtitle">Test all components to verify your system is working correctly</p>
+        
+        <div class="actions">
+            <button onclick="runAllTests()">Run All Tests</button>
+            <button onclick="testBackend()">Test Backend Only</button>
+            <button onclick="testFrontend()">Test Frontend Only</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔧 Backend Tests</h2>
+            <div id="backend-tests"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎨 Frontend Tests</h2>
+            <div id="frontend-tests"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔗 API Tests</h2>
+            <div id="api-tests"></div>
+        </div>
+        
+        <div class="summary" id="summary" style="display: none;">
+            <h3>Test Results</h3>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value" id="total-tests">0</span>
+                    <span class="stat-label">Total Tests</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="passed-tests">0</span>
+                    <span class="stat-label">Passed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="failed-tests">0</span>
+                    <span class="stat-label">Failed</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let totalTests = 0;
+        let passedTests = 0;
+        let failedTests = 0;
+        
+        function addTestResult(containerId, name, status, details = '') {
+            const container = document.getElementById(containerId);
+            const testItem = document.createElement('div');
+            testItem.className = `test-item ${status}`;
+            
+            const statusText = status === 'pass' ? '[PASS]' : status === 'fail' ? '[FAIL]' : '[TEST]';
+            
+            testItem.innerHTML = `
+                <span class="status ${status}">${statusText}</span>
+                <span class="test-name">${name}</span>
+            `;
+            
+            if (details) {
+                const detailsDiv = document.createElement('div');
+                detailsDiv.className = 'test-details';
+                detailsDiv.textContent = details;
+                testItem.appendChild(detailsDiv);
+            }
+            
+            container.appendChild(testItem);
+            
+            totalTests++;
+            if (status === 'pass') passedTests++;
+            if (status === 'fail') failedTests++;
+            
+            updateSummary();
+        }
+        
+        function updateSummary() {
+            document.getElementById('summary').style.display = 'block';
+            document.getElementById('total-tests').textContent = totalTests;
+            document.getElementById('passed-tests').textContent = passedTests;
+            document.getElementById('failed-tests').textContent = failedTests;
+        }
+        
+        async function testBackendHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (response.ok && data.status === 'healthy') {
+                    addTestResult('backend-tests', 'Backend Health Check', 'pass', 
+                        `Server is running and healthy`);
+                    return true;
+                } else {
+                    addTestResult('backend-tests', 'Backend Health Check', 'fail', 
+                        `Server responded but status is: ${data.status}`);
+                    return false;
+                }
+            } catch (error) {
+                addTestResult('backend-tests', 'Backend Health Check', 'fail', 
+                    `Cannot connect to backend. Make sure it's running on ${API_BASE}`);
+                return false;
+            }
+        }
+        
+        async function testDatabaseConnection() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (data.database === 'connected') {
+                    addTestResult('backend-tests', 'Database Connection', 'pass', 
+                        'Database is connected');
+                    return true;
+                } else {
+                    addTestResult('backend-tests', 'Database Connection', 'fail', 
+                        'Database connection issue');
+                    return false;
+                }
+            } catch (error) {
+                addTestResult('backend-tests', 'Database Connection', 'fail', 
+                    'Cannot verify database connection');
+                return false;
+            }
+        }
+        
+        async function testEventsAPI() {
+            try {
+                const response = await fetch(`${API_BASE}/api/events`);
+                const data = await response.json();
+                
+                if (response.ok && data.events) {
+                    addTestResult('api-tests', 'Get Events API', 'pass', 
+                        `Found ${data.events.length} events (Total: ${data.total})`);
+                    return true;
+                } else {
+                    addTestResult('api-tests', 'Get Events API', 'fail', 
+                        'API responded but no events data');
+                    return false;
+                }
+            } catch (error) {
+                addTestResult('api-tests', 'Get Events API', 'fail', 
+                    `Error: ${error.message}`);
+                return false;
+            }
+        }
+        
+        async function testAuthAPI() {
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                
+                // We expect this to fail with 400, which means the endpoint exists
+                if (response.status === 400) {
+                    addTestResult('api-tests', 'Auth API Endpoint', 'pass', 
+                        'Auth endpoint is accessible');
+                    return true;
+                } else {
+                    addTestResult('api-tests', 'Auth API Endpoint', 'fail', 
+                        `Unexpected response: ${response.status}`);
+                    return false;
+                }
+            } catch (error) {
+                addTestResult('api-tests', 'Auth API Endpoint', 'fail', 
+                    `Error: ${error.message}`);
+                return false;
+            }
+        }
+        
+        function testFrontendFiles() {
+            // Check if we can access API functions
+            if (typeof EventsAPI !== 'undefined') {
+                addTestResult('frontend-tests', 'API Module Loaded', 'pass', 
+                    'api.js is loaded correctly');
+            } else {
+                addTestResult('frontend-tests', 'API Module Loaded', 'fail', 
+                    'api.js not found or not loaded');
+            }
+            
+            // Check if Utils exists
+            if (typeof Utils !== 'undefined') {
+                addTestResult('frontend-tests', 'Utils Module Loaded', 'pass', 
+                    'Utility functions available');
+            } else {
+                addTestResult('frontend-tests', 'Utils Module Loaded', 'fail', 
+                    'Utils not found');
+            }
+        }
+        
+        function testBrowserFeatures() {
+            // Test fetch API
+            if (typeof fetch !== 'undefined') {
+                addTestResult('frontend-tests', 'Fetch API Support', 'pass', 
+                    'Browser supports Fetch API');
+            } else {
+                addTestResult('frontend-tests', 'Fetch API Support', 'fail', 
+                    'Browser does not support Fetch API');
+            }
+            
+            // Test localStorage
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                addTestResult('frontend-tests', 'LocalStorage Support', 'pass', 
+                    'LocalStorage is available');
+            } catch (e) {
+                addTestResult('frontend-tests', 'LocalStorage Support', 'fail', 
+                    'LocalStorage not available');
+            }
+        }
+        
+        async function runAllTests() {
+            // Clear previous results
+            document.getElementById('backend-tests').innerHTML = '';
+            document.getElementById('frontend-tests').innerHTML = '';
+            document.getElementById('api-tests').innerHTML = '';
+            totalTests = 0;
+            passedTests = 0;
+            failedTests = 0;
+            
+            // Run backend tests
+            await testBackendHealth();
+            await testDatabaseConnection();
+            
+            // Run API tests
+            await testEventsAPI();
+            await testAuthAPI();
+            
+            // Run frontend tests
+            testFrontendFiles();
+            testBrowserFeatures();
+        }
+        
+        async function testBackend() {
+            document.getElementById('backend-tests').innerHTML = '';
+            document.getElementById('api-tests').innerHTML = '';
+            totalTests = 0;
+            passedTests = 0;
+            failedTests = 0;
+            
+            await testBackendHealth();
+            await testDatabaseConnection();
+            await testEventsAPI();
+            await testAuthAPI();
+        }
+        
+        function testFrontend() {
+            document.getElementById('frontend-tests').innerHTML = '';
+            totalTests = 0;
+            passedTests = 0;
+            failedTests = 0;
+            
+            testFrontendFiles();
+            testBrowserFeatures();
+        }
+        
+        // Auto-run tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(runAllTests, 500);
+        });
+    </script>
+</body>
+</html>

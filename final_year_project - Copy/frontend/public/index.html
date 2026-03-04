@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Events - Discover Luxury Events</title>
+    <link rel="stylesheet" href="index2.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PRESTIGE EVENTS</div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Discover</a></li>
+                <li><a href="#" class="nav-link">Categories</a></li>
+                <li><a href="#" class="nav-link">My Tickets</a></li>
+                <li><a href="#" class="nav-link">Support</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="toggleCart()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="icon-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+                <button class="btn-primary">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title float-animation">Discover Extraordinary Experiences</h1>
+            <p class="hero-subtitle">Premium events, luxury gatherings, unforgettable moments</p>
+            <div class="hero-search">
+                <input type="text" placeholder="Search events, venues, or categories..." id="searchInput">
+                <button onclick="searchEvents()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterEvents('all')">All Events</button>
+            <button class="filter-btn" onclick="filterEvents('gala')">Gala Nights</button>
+            <button class="filter-btn" onclick="filterEvents('corporate')">Corporate</button>
+            <button class="filter-btn" onclick="filterEvents('wedding')">Weddings</button>
+            <button class="filter-btn" onclick="filterEvents('concert')">Concerts</button>
+            <button class="filter-btn" onclick="filterEvents('conference')">Conferences</button>
+        </div>
+
+        <!-- Featured Event -->
+        <section class="featured-section">
+            <div class="featured-content">
+                <h2 class="section-title" style="margin-bottom: 1rem;">🌟 Featured Event</h2>
+                <div class="events-grid" style="grid-template-columns: 1fr;">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1519167758481-83f29da8ee31?w=600&h=400&fit=crop" alt="Featured Event">
+                            <span class="event-badge">Exclusive</span>
+                            <span class="event-category">Gala Night</span>
+                        </div>
+                        <div class="event-content">
+                            <h3 class="event-title">Annual Charity Gala 2025</h3>
+                            <div class="event-date">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                October 15, 2025 • 7:00 PM
+                            </div>
+                            <div class="event-location">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                Grand Ballroom, Hotel Luxe
+                            </div>
+                            <div class="event-stats">
+                                <div class="event-stat">
+                                    <span class="event-stat-label">Tickets From</span>
+                                    <span class="event-stat-value">$250</span>
+                                </div>
+                                <div class="event-stat">
+                                    <span class="event-stat-label">Available</span>
+                                    <span class="event-stat-value">87/320</span>
+                                </div>
+                                <div class="event-stat">
+                                    <span class="event-stat-label">Rating</span>
+                                    <span class="event-stat-value">⭐ 4.9</span>
+                                </div>
+                            </div>
+                            <div class="event-footer">
+                                <button class="btn-secondary" onclick="viewEventDetails('1')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    View Details
+                                </button>
+                                <button class="btn-primary" onclick="addToCart('1', 'Annual Charity Gala 2025', 250, 'https://images.unsplash.com/photo-1519167758481-83f29da8ee31?w=600&h=400&fit=crop')">
+                                    Buy Tickets
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events -->
+        <section class="category-section">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming Events</h2>
+                <a href="#" class="view-all">
+                    View All
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Event Cards will be generated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Your Cart</h3>
+                <button class="close-modal" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems">
+                <p style="text-align: center; color: var(--color-text-secondary); padding: 2rem;">Your cart is empty</p>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="totalAmount">$0</span>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 1rem; font-size: 1.1rem;" onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="index2.js"></script>
+</body>
+</html>

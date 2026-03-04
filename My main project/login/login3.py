@@ -1,0 +1,1 @@
+graphic_art("Minimalistic hospital management system login interface with a clean, modern flat UI design; light blue and white color scheme; a neat hospital logo at the top; simple and large input fields for username and password; subtle gradients and smooth navigation buttons, delivering a sleek and professional look.")

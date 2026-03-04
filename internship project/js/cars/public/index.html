@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Booking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Car Booking System</h1>
+        <div class="search-filter">
+            <input type="text" id="searchQuery" placeholder="Search by name or type">
+            <select id="filterType">
+                <option value="">All Types</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV</option>
+                <option value="Truck">Truck</option>
+            </select>
+            <button onclick="searchVehicles()">Search</button>
+        </div>
+        <div class="vehicle-list" id="vehicleList"></div>
+        <nav>
+            <a href="profile.html">Profile</a> |
+            <a href="reviews.html">Reviews</a> |
+            <a href="support.html">Support</a>
+        </nav>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

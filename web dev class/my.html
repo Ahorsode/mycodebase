@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hover-example:hover {
+            background-color: yellow;
+        }
+        #mylist li:first-child {
+            color: red;
+        }
+        .line::first-line {
+            color: blue;
+    
+        }
+        #link1:link {
+            color: green;
+        }
+        #visited1:visited {
+            color: purple;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="hover-example" style="padding: 20px; border: 9px solid black;">Hover over this!</div>
+    <br>
+
+    <ol id="mylist">
+        <li>john</li>
+        <li>james</li>
+        <li>benjamin</li>
+    </ol>
+    <p class="line">This is an example of the ::first-line pseudo-element. The first line of this paragraph will be styled differently
+        <br> from the rest of the text. This allows you to create a visual distinction for<br> 
+        the beginning of a block of text, making it stand out to readers.</p>
+
+    <a id="link1" href="https://example.com">This is a link</a>
+
+    <a id="visited1" href="https://example.com">This is another link</a>
+
+
+</body>
+</html>

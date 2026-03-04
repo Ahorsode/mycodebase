@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-class and Pseudo-element Selectors</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            color: #2575fc;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 8px;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 20px 0 10px;
+            color: #6a11cb;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .selector-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .selector-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .selector-name {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #2575fc;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .selector-name::before {
+            content: ":";
+            margin-right: 5px;
+            color: #6a11cb;
+            font-weight: bold;
+        }
+        
+        .description {
+            margin-bottom: 15px;
+        }
+        
+        .example {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #6a11cb;
+            margin-top: 15px;
+        }
+        
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .demo-area {
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+        }
+        
+        /* Hover example styles */
+        .hover-demo {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .hover-demo:hover {
+            background-color: #6a11cb;
+            color: white;
+            transform: scale(1.02);
+        }
+        
+        /* Link example styles */
+        .link-demo a {
+            color: #2575fc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .link-demo a:link {
+            color: #2575fc;
+        }
+        
+        .link-demo a:visited {
+            color: #8a2be2;
+        }
+        
+        /* Active example styles */
+        .active-demo button {
+            padding: 10px 20px;
+            background-color: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .active-demo button:active {
+            background-color: #6a11cb;
+            transform: scale(0.95);
+        }
+        
+        /* First Child example styles */
+        .first-child-demo ul {
+            list-style-type: none;
+        }
+        
+        .first-child-demo li {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #e9ecef;
+            border-radius: 3px;
+        }
+        
+        .first-child-demo li:first-child {
+            background-color: #6a11cb;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Visited example styles */
+        .visited-demo a {
+            display: block;
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .visited-demo a:visited {
+            background-color: #f0e6ff;
+        }
+        
+        /* First Line example styles */
+        .first-line-demo p {
+            text-align: justify;
+        }
+        
+        .first-line-demo p::first-line {
+            font-weight: bold;
+            color: #6a11cb;
+            font-size: 1.1em;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #eaeaea;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CSS Pseudo-class and Pseudo-element Selectors</h1>
+        <p>Understanding how to style elements based on their state or position</p>
+    </header>
+    
+    <div class="intro">
+        <p>Pseudo-classes and pseudo-elements are powerful CSS features that allow you to style elements based on their state, position, or other characteristics that aren't directly represented in the document tree.</p>
+    </div>
+    
+    <div class="container">
+        <!-- Hover Selector -->
+        <div class="selector-card">
+            <div class="selector-name">hover</div>
+            <div class="description">
+                <p>The <code>:hover</code> pseudo-class applies styles when the user hovers over an element with a pointing device (like a mouse).</p>
+            </div>
+            <div class="example">
+                <p><strong>CSS Syntax:</strong> <code>selector:hover { property: value; }</code></p>
+                <div class="demo-area">
+                    <div class="hover-demo">
+                        <p>Hover over this box to see the effect!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Link Selector -->
+        <div class="selector-card">
+            <div class="selector-name">link</div>
+            <div class="description">
+                <p>The <code>:link</code> pseudo-class applies styles to unvisited links. It's typically used with anchor (<code>&lt;a&gt;</code>) elements.</p>
+            </div>
+            <div class="example">
+                <p><strong>CSS Syntax:</strong> <code>a:link { property: value; }</code></p>
+                <div class="demo-area link-demo">
+                    <p>Example links:</p>
+                    <a href="#link1">This is an unvisited link</a>
+                    <a href="#link2">Another unvisited link</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Selector -->
+        <div class="selector-card">
+            <div class="selector-name">active</div>
+            <div class="description">
+                <p>The <code>:active</code> pseudo-class applies styles to an element while it is being activated (e.g., while a mouse button is being pressed on it).</p>
+            </div>
+            <div class="example">
+                <p><strong>CSS Syntax:</strong> <code>selector:active { property: value; }</code></p>
+                <div class="demo-area active-demo">
+                    <p>Click and hold the button below:</p>
+                    <button>Click Me</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- First Child Selector -->
+        <div class="selector-card">
+            <div class="selector-name">first-child</div>
+            <div class="description">
+                <p>The <code>:first-child</code> pseudo-class applies styles to an element that is the first child of its parent.</p>
+            </div>
+            <div class="example">
+                <p><strong>CSS Syntax:</strong> <code>selector:first-child { property: value; }</code></p>
+                <div class="demo-area first-child-demo">
+                    <p>List of items (first item is styled differently):</p>
+                    <ul>
+                        <li>First item</li>
+                        <li>Second item</li>
+                        <li>Third item</li>
+                        <li>Fourth item</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Visited Selector -->
+        <div class="selector-card">
+            <div class="selector-name">visited</div>
+            <div class="description">
+                <p>The <code>:visited</code> pseudo-class applies styles to links that the user has already visited.</p>
+            </div>
+            <div class="example">
+                <p><strong>CSS Syntax:</strong> <code>a:visited { property: value; }</code></p>
+                <div class="demo-area visited-demo">
+                    <p>Try clicking these links, then refresh the page:</p>
+                    <a href="#visited1">Click me to mark as visited</a>
+                    <a href="#visited2">Another link to test</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- First Line Selector -->
+        <div class="selector-card">
+            <div class="selector-name">first-line</div>
+            <div class="description">
+                <p>The <code>::first-line</code> pseudo-element applies styles to the first line of a block-level element. Note the double colon syntax.</p>
+            </div>
+            <div class="example">
+                <p><strong>CSS Syntax:</strong> <code>selector::first-line { property: value; }</code></p>
+                <div class="demo-area first-line-demo">
+                    <p>This is a paragraph of text that demonstrates the ::first-line pseudo-element. As you resize your browser window, you'll notice that only the first line of this paragraph is styled differently, regardless of how the text wraps.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section>
+        <h2>Key Differences</h2>
+        
+        <h3>Pseudo-classes vs Pseudo-elements</h3>
+        <div class="example">
+            <p><strong>Pseudo-classes</strong> (like :hover, :active, :first-child) select elements based on their state or position in the document tree.</p>
+            <p><strong>Pseudo-elements</strong> (like ::first-line) style specific parts of an element.</p>
+            <p>Note: Pseudo-elements use double colons (::) in modern CSS, though single colon syntax is still supported for backward compatibility.</p>
+        </div>
+        
+        <h3>Order of Application</h3>
+        <div class="example">
+            <p>When using multiple link-related pseudo-classes, they should generally be applied in this order:</p>
+            <ol>
+                <li><code>:link</code> - unvisited links</li>
+                <li><code>:visited</code> - visited links</li>
+                <li><code>:hover</code> - when mouse is over the link</li>
+                <li><code>:active</code> - when link is being clicked</li>
+            </ol>
+            <p>This order ensures that later states can override earlier ones appropriately.</p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>Created to demonstrate CSS pseudo-class and pseudo-element selectors</p>
+        <p>Note: Some examples (like :visited) have browser security restrictions that limit which styles can be applied.</p>
+    </footer>
+</body>
+</html>

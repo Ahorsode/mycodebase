@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-Selectors Explanation</title>
+    <style>
+        
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h2 {
+            color: #005555;
+        }
+        .example {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+        }
+        .hover-example:hover {
+            background-color: #e0f7fa;
+            color: #d81b60;
+            cursor: pointer;
+        }
+        .link1:link {
+            color: #00695c;
+            text-decoration: none;
+        }
+        .link2:active {
+            color: #d81b60;
+            font-size: x-large;
+        }
+        .link3:visited {
+            color: #8e24aa;
+        }
+        .first-child-example li:first-child {
+            font-weight: bold;
+            color: #388e3c;
+        }
+        .first-line-example::first-line {
+            font-size: 1.2em;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Pseudo-Selectors Explanation</h1>
+
+    <h2>1. :hover </h2>
+    <p>The <strong>hover pseudo-class applies styles when a user hovers over an element with a pointing device (e.g., a mouse).</p>
+    <div class="example">
+        <p class="hover-example">Hover over this text to see the effect!</p>
+        <p>Try moving your mouse over the text above to change its background and text color.</p>
+    </div>
+
+    <h2>2. :link </h2>
+    <p>The link pseudo-class targets unvisited links (anchor tags a with an href attribute).</p>
+    <div class="example">
+        <a class="link1" href="https://example.com">This is an unvisited link</a>
+        <p>Click the link above to mark it as visited, then compare it with the visited link style below.</p>
+    </div>
+
+    <h2>3. :active </h2>
+    <p>The active pseudo-class applies styles to an element while it is being activated (e.g., when a user clicks a link).</p>
+    <div class="example">
+        <a class="link2" href="https://example.com">Click and hold this link to see the active state</a>
+        <p>Press and hold the link above to observe the style change during the click.</p>
+    </div>
+
+    <h2>4. :first-child </h2>
+    <p>The first-child pseudo-class targets the first child element of its parent.</p>
+    <div class="example">
+        <ul class="first-child-example">
+            <li>First item </li>
+            <li>Second item</li>
+            <li>Third item</li>
+        </ul>
+        <p>The first li the list above is styled differently because it is the first child.</p>
+    </div>
+
+    <h2>5. :visited </h2>
+    <p>The visited pseudo-class applies styles to links that the user has already visited.</p>
+    <div class="example">
+        <a class="link3" href="https://example.com">This link changes color if visited</a>
+        <p>After clicking the link above, refresh the page to see the visited style (assuming your browser history records the visit).</p>
+    </div>
+
+    <h2>6. ::first-line </h2>
+    <p>The first-line pseudo-element applies styles to the first line of text in a block-level element.</p>
+    <div class="example">
+        <p class="first-line-example">This is the first line of text in this paragraph.<br> It should be styled differently. The rest of the text in this paragraph will not be affected by the ::first-line pseudo-element. Try resizing the window to see how the first line adjusts dynamically.</p>
+        <p>The first line of the paragraph above is styled with a larger font size and different color.</p>
+    </div>
+
+</body>
+</html>

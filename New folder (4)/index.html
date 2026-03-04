@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System - MIS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <style>
+        .hidden { display: none; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .section { display: block; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-blue-800 text-white p-6">
+            <h1 class="text-2xl font-bold mb-8">HMS - MIS</h1>
+            <ul>
+                <li class="mb-4"><button onclick="showSection('dashboard')" class="w-full text-left p-2 rounded hover:bg-blue-700">Dashboard</button></li>
+                <li class="mb-4"><button onclick="showSection('departments')" class="w-full text-left p-2 rounded hover:bg-blue-700">Departments</button></li>
+                <li class="mb-4"><button onclick="showSection('doctors')" class="w-full text-left p-2 rounded hover:bg-blue-700">Doctors</button></li>
+                <li class="mb-4"><button onclick="showSection('patients')" class="w-full text-left p-2 rounded hover:bg-blue-700">Patients</button></li>
+                <li class="mb-4"><button onclick="showSection('appointments')" class="w-full text-left p-2 rounded hover:bg-blue-700">Appointments</button></li>
+                <li class="mb-4"><button onclick="showSection('medical_records')" class="w-full text-left p-2 rounded hover:bg-blue-700">Medical Records</button></li>
+                <li class="mb-4"><button onclick="showSection('billing')" class="w-full text-left p-2 rounded hover:bg-blue-700">Billing</button></li>
+                <li class="mb-4"><button onclick="showSection('inventory')" class="w-full text-left p-2 rounded hover:bg-blue-700">Inventory</button></li>
+                <li class="mb-4"><button onclick="showSection('staff')" class="w-full text-left p-2 rounded hover:bg-blue-700">Staff</button></li>
+                <li class="mb-4"><button onclick="showSection('rooms')" class="w-full text-left p-2 rounded hover:bg-blue-700">Rooms</button></li>
+                <li class="mb-4"><button onclick="showSection('admissions')" class="w-full text-left p-2 rounded hover:bg-blue-700">Admissions</button></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-8 overflow-auto">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section">
+                <h2 class="text-3xl font-bold mb-6">Dashboard</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow"><h3 class="text-xl font-semibold">Total Patients</h3><p id="total-patients" class="text-3xl mt-2">0</p></div>
+                    <div class="bg-white p-6 rounded-lg shadow"><h3 class="text-xl font-semibold">Appointments Today</h3><p id="appointments-today" class="text-3xl mt-2">0</p></div>
+                    <div class="bg-white p-6 rounded-lg shadow"><h3 class="text-xl font-semibold">Low Inventory Items</h3><p id="low-inventory" class="text-3xl mt-2">0</p></div>
+                    <div class="bg-white p-6 rounded-lg shadow"><h3 class="text-xl font-semibold">Active Admissions</h3><p id="active-admissions" class="text-3xl mt-2">0</p></div>
+                    <div class="bg-white p-6 rounded-lg shadow"><h3 class="text-xl font-semibold">Available Rooms</h3><p id="available-rooms" class="text-3xl mt-2">0</p></div>
+                </div>
+            </div>
+
+            <!-- Departments Section -->
+            <div id="departments" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Department Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Department List</h3>
+                    <table class="w-full" id="department-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Name</th>
+                                <th class="border p-2">Head Doctor</th>
+                                <th class="border p-2">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Doctors Section -->
+            <div id="doctors" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Doctor Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Doctor</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="doctor-first-name" placeholder="First Name" class="border p-2 rounded">
+                        <input type="text" id="doctor-last-name" placeholder="Last Name" class="border p-2 rounded">
+                        <input type="email" id="doctor-email" placeholder="Email" class="border p-2 rounded">
+                        <input type="text" id="doctor-phone" placeholder="Phone" class="border p-2 rounded">
+                        <input type="text" id="doctor-specialty" placeholder="Specialty" class="border p-2 rounded">
+                        <select id="doctor-department" class="border p-2 rounded">
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+                    <button onclick="addDoctor()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Doctor</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Doctor List</h3>
+                    <table class="w-full" id="doctor-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Name</th>
+                                <th class="border p-2">Specialty</th>
+                                <th class="border p-2">Department</th>
+                                <th class="border p-2">Email</th>
+                                <th class="border p-2">Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Patients Section -->
+            <div id="patients" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Patient Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Patient</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="patient-first-name" placeholder="First Name" class="border p-2 rounded">
+                        <input type="text" id="patient-last-name" placeholder="Last Name" class="border p-2 rounded">
+                        <input type="date" id="patient-dob" placeholder="Date of Birth" class="border p-2 rounded">
+                        <select id="patient-gender" class="border p-2 rounded">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="email" id="patient-email" placeholder="Email" class="border p-2 rounded">
+                        <input type="text" id="patient-phone" placeholder="Phone" class="border p-2 rounded">
+                        <input type="text" id="patient-address" placeholder="Address" class="border p-2 rounded">
+                        <select id="patient-blood-group" class="border p-2 rounded">
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <input type="text" id="patient-emergency-contact" placeholder="Emergency Contact" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addPatient()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Patient</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Patient List</h3>
+                    <table class="w-full" id="patient-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Name</th>
+                                <th class="border p-2">DOB</th>
+                                <th class="border p-2">Gender</th>
+                                <th class="border p-2">Email</th>
+                                <th class="border p-2">Phone</th>
+                                <th class="border p-2">Blood Group</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Appointment Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Appointment</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="appointment-patient" class="border p-2 rounded">
+                            <option value="">Select Patient</option>
+                        </select>
+                        <select id="appointment-doctor" class="border p-2 rounded">
+                            <option value="">Select Doctor</option>
+                        </select>
+                        <select id="appointment-department" class="border p-2 rounded">
+                            <option value="">Select Department</option>
+                        </select>
+                        <input type="datetime-local" id="appointment-date" class="border p-2 rounded">
+                        <select id="appointment-status" class="border p-2 rounded">
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <input type="text" id="appointment-reason" placeholder="Reason" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addAppointment()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Appointment</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Appointment List</h3>
+                    <table class="w-full" id="appointment-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Patient</th>
+                                <th class="border p-2">Doctor</th>
+                                <th class="border p-2">Department</th>
+                                <th class="border p-2">Date</th>
+                                <th class="border p-2">Status</th>
+                                <th class="border p-2">Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Medical Records Section -->
+            <div id="medical_records" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Medical Records</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Medical Record</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="medical-record-patient" class="border p-2 rounded">
+                            <option value="">Select Patient</option>
+                        </select>
+                        <select id="medical-record-doctor" class="border p-2 rounded">
+                            <option value="">Select Doctor</option>
+                        </select>
+                        <input type="date" id="medical-record-visit-date" class="border p-2 rounded">
+                        <input type="text" id="medical-record-diagnosis" placeholder="Diagnosis" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addMedicalRecord()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Medical Record</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Medical Records List</h3>
+                    <table class="w-full" id="medical-record-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Patient</th>
+                                <th class="border p-2">Doctor</th>
+                                <th class="border p-2">Visit Date</th>
+                                <th class="border p-2">Diagnosis</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Billing Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Bill</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="billing-patient" class="border p-2 rounded">
+                            <option value="">Select Patient</option>
+                        </select>
+                        <input type="number" id="billing-amount" placeholder="Total Amount" class="border p-2 rounded" step="0.01">
+                        <select id="billing-payment-status" class="border p-2 rounded">
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
+                        <input type="date" id="billing-date" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addBilling()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Bill</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Billing List</h3>
+                    <table class="w-full" id="billing-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Patient</th>
+                                <th class="border p-2">Amount</th>
+                                <th class="border p-2">Payment Status</th>
+                                <th class="border p-2">Bill Date</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Section -->
+            <div id="inventory" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Inventory Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Inventory Item</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="inventory-name" placeholder="Item Name" class="border p-2 rounded">
+                        <input type="text" id="inventory-type" placeholder="Item Type" class="border p-2 rounded">
+                        <input type="number" id="inventory-quantity" placeholder="Quantity" class="border p-2 rounded">
+                        <input type="number" id="inventory-unit-price" placeholder="Unit Price" class="border p-2 rounded" step="0.01">
+                        <input type="date" id="inventory-expiry-date" placeholder="Expiry Date" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addInventory()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Inventory Item</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Inventory List</h3>
+                    <table class="w-full" id="inventory-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Name</th>
+                                <th class="border p-2">Type</th>
+                                <th class="border p-2">Quantity</th>
+                                <th class="border p-2">Unit Price</th>
+                                <th class="border p-2">Expiry Date</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Staff Section -->
+            <div id="staff" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Staff Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Staff</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="staff-first-name" placeholder="First Name" class="border p-2 rounded">
+                        <input type="text" id="staff-last-name" placeholder="Last Name" class="border p-2 rounded">
+                        <input type="email" id="staff-email" placeholder="Email" class="border p-2 rounded">
+                        <input type="text" id="staff-phone" placeholder="Phone" class="border p-2 rounded">
+                        <input type="text" id="staff-role" placeholder="Role" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addStaff()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Staff</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Staff List</h3>
+                    <table class="w-full" id="staff-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Name</th>
+                                <th class="border p-2">Role</th>
+                                <th class="border p-2">Email</th>
+                                <th class="border p-2">Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Rooms Section -->
+            <div id="rooms" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Room Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Room</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="room-number" placeholder="Room Number" class="border p-2 rounded">
+                        <input type="text" id="room-type" placeholder="Room Type" class="border p-2 rounded">
+                        <select id="room-department" class="border p-2 rounded">
+                            <option value="">Select Department</option>
+                        </select>
+                        <select id="room-status" class="border p-2 rounded">
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                    <button onclick="addRoom()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Room</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Room List</h3>
+                    <table class="w-full" id="room-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Room Number</th>
+                                <th class="border p-2">Type</th>
+                                <th class="border p-2">Department</th>
+                                <th class="border p-2">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admissions Section -->
+            <div id="admissions" class="section hidden">
+                <h2 class="text-3xl font-bold mb-6">Admission Management</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Add New Admission</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="admission-patient" class="border p-2 rounded">
+                            <option value="">Select Patient</option>
+                        </select>
+                        <select id="admission-room" class="border p-2 rounded">
+                            <option value="">Select Room</option>
+                        </select>
+                        <select id="admission-doctor" class="border p-2 rounded">
+                            <option value="">Select Doctor</option>
+                        </select>
+                        <input type="date" id="admission-date" class="border p-2 rounded">
+                    </div>
+                    <button onclick="addAdmission()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Admission</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Admission List</h3>
+                    <table class="w-full" id="admission-table">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border p-2">ID</th>
+                                <th class="border p-2">Patient</th>
+                                <th class="border p-2">Room</th>
+                                <th class="border p-2">Doctor</th>
+                                <th class="border p-2">Admission Date</th>
+                                <th class="border p-2">Discharge Date</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => section.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            document.querySelectorAll('.w-full.text-left').forEach(button => {
+                button.classList.remove('bg-blue-700');
+            });
+            const activeButton = document.querySelector(`button[onclick="showSection('${sectionId}')"]`);
+            if (activeButton) {
+                activeButton.classList.add('bg-blue-700');
+            }
+
+            if (sectionId === 'dashboard') fetchDashboardData();
+            if (sectionId === 'departments') fetchDepartments();
+            if (sectionId === 'doctors') { 
+                fetchDoctors(); 
+                fetchDepartmentsForDoctors(); 
+            }
+            if (sectionId === 'patients') fetchPatients();
+            if (sectionId === 'appointments') { 
+                fetchAppointments(); 
+                fetchPatientsForAppointments(); 
+                fetchDoctorsForAppointments(); 
+                fetchDepartmentsForAppointments(); 
+            }
+            if (sectionId === 'medical_records') { 
+                fetchMedicalRecords(); 
+                fetchPatientsForMedicalRecords(); 
+                fetchDoctorsForMedicalRecords(); 
+            }
+            if (sectionId === 'billing') { 
+                fetchBilling(); 
+                fetchPatientsForBilling(); 
+            }
+            if (sectionId === 'inventory') fetchInventory();
+            if (sectionId === 'staff') fetchStaff();
+            if (sectionId === 'rooms') { 
+                fetchRooms(); 
+                fetchDepartmentsForRooms(); 
+            }
+            if (sectionId === 'admissions') { 
+                fetchAdmissions(); 
+                fetchPatientsForAdmissions(); 
+                fetchRoomsForAdmissions(); 
+                fetchDoctorsForAdmissions(); 
+            }
+        }
+
+        function fetchDashboardData() {
+            fetch('app.php?resource=patients&action=count')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('total-patients').textContent = data.data.total_patients || 0;
+                    } else {
+                        console.error('Error fetching total patients:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+
+            fetch('app.php?resource=appointments&action=countToday')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('appointments-today').textContent = data.data.appointments_today || 0;
+                    } else {
+                        console.error('Error fetching appointments today:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+
+            fetch('app.php?resource=inventory&action=countLow')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('low-inventory').textContent = data.data.low_inventory || 0;
+                    } else {
+                        console.error('Error fetching low inventory:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+
+            fetch('app.php?resource=admissions&action=countActive')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('active-admissions').textContent = data.data.active_admissions || 0;
+                    } else {
+                        console.error('Error fetching active admissions:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+
+            fetch('app.php?resource=rooms&action=countAvailable')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('available-rooms').textContent = data.data.available_rooms || 0;
+                    } else {
+                        console.error('Error fetching available rooms:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDepartments() {
+            fetch('app.php?resource=departments&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#department-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(dept => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${dept.department_id}</td>
+                                    <td class="border p-2">${dept.department_name}</td>
+                                    <td class="border p-2">${dept.head_doctor_name || 'N/A'}</td>
+                                    <td class="border p-2">${dept.description || ''}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching departments:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDepartmentsForDoctors() {
+            fetch('app.php?resource=departments&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('doctor-department');
+                        select.innerHTML = '<option value="">Select Department</option>';
+                        data.data.forEach(dept => {
+                            select.innerHTML += `<option value="${dept.department_id}">${dept.department_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching departments for doctors:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDepartmentsForAppointments() {
+            fetch('app.php?resource=departments&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('appointment-department');
+                        select.innerHTML = '<option value="">Select Department</option>';
+                        data.data.forEach(dept => {
+                            select.innerHTML += `<option value="${dept.department_id}">${dept.department_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching departments for appointments:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDepartmentsForRooms() {
+            fetch('app.php?resource=departments&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('room-department');
+                        select.innerHTML = '<option value="">Select Department</option>';
+                        data.data.forEach(dept => {
+                            select.innerHTML += `<option value="${dept.department_id}">${dept.department_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching departments for rooms:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDoctors() {
+            fetch('app.php?resource=doctors&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#doctor-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(doctor => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${doctor.doctor_id}</td>
+                                    <td class="border p-2">${doctor.first_name} ${doctor.last_name}</td>
+                                    <td class="border p-2">${doctor.specialty || ''}</td>
+                                    <td class="border p-2">${doctor.department_name || 'N/A'}</td>
+                                    <td class="border p-2">${doctor.email}</td>
+                                    <td class="border p-2">${doctor.phone || ''}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching doctors:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDoctorsForAppointments() {
+            fetch('app.php?resource=doctors&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('appointment-doctor');
+                        select.innerHTML = '<option value="">Select Doctor</option>';
+                        data.data.forEach(doctor => {
+                            select.innerHTML += `<option value="${doctor.doctor_id}">${doctor.first_name} ${doctor.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching doctors for appointments:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDoctorsForMedicalRecords() {
+            fetch('app.php?resource=doctors&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('medical-record-doctor');
+                        select.innerHTML = '<option value="">Select Doctor</option>';
+                        data.data.forEach(doctor => {
+                            select.innerHTML += `<option value="${doctor.doctor_id}">${doctor.first_name} ${doctor.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching doctors for medical records:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchDoctorsForAdmissions() {
+            fetch('app.php?resource=doctors&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('admission-doctor');
+                        select.innerHTML = '<option value="">Select Doctor</option>';
+                        data.data.forEach(doctor => {
+                            select.innerHTML += `<option value="${doctor.doctor_id}">${doctor.first_name} ${doctor.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching doctors for admissions:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchPatients() {
+            fetch('app.php?resource=patients&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#patient-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(patient => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${patient.patient_id}</td>
+                                    <td class="border p-2">${patient.first_name} ${patient.last_name}</td>
+                                    <td class="border p-2">${patient.date_of_birth}</td>
+                                    <td class="border p-2">${patient.gender}</td>
+                                    <td class="border p-2">${patient.email || ''}</td>
+                                    <td class="border p-2">${patient.phone || ''}</td>
+                                    <td class="border p-2">${patient.blood_group || ''}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching patients:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchPatientsForAppointments() {
+            fetch('app.php?resource=patients&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('appointment-patient');
+                        select.innerHTML = '<option value="">Select Patient</option>';
+                        data.data.forEach(patient => {
+                            select.innerHTML += `<option value="${patient.patient_id}">${patient.first_name} ${patient.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching patients for appointments:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchPatientsForMedicalRecords() {
+            fetch('app.php?resource=patients&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('medical-record-patient');
+                        select.innerHTML = '<option value="">Select Patient</option>';
+                        data.data.forEach(patient => {
+                            select.innerHTML += `<option value="${patient.patient_id}">${patient.first_name} ${patient.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching patients for medical records:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchPatientsForBilling() {
+            fetch('app.php?resource=patients&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('billing-patient');
+                        select.innerHTML = '<option value="">Select Patient</option>';
+                        data.data.forEach(patient => {
+                            select.innerHTML += `<option value="${patient.patient_id}">${patient.first_name} ${patient.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching patients for billing:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchPatientsForAdmissions() {
+            fetch('app.php?resource=patients&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('admission-patient');
+                        select.innerHTML = '<option value="">Select Patient</option>';
+                        data.data.forEach(patient => {
+                            select.innerHTML += `<option value="${patient.patient_id}">${patient.first_name} ${patient.last_name}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching patients for admissions:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchRoomsForAdmissions() {
+            fetch('app.php?resource=rooms&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('admission-room');
+                        select.innerHTML = '<option value="">Select Room</option>';
+                        data.data.forEach(room => {
+                            select.innerHTML += `<option value="${room.room_id}">${room.room_number}</option>`;
+                        });
+                    } else {
+                        console.error('Error fetching rooms for admissions:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchAppointments() {
+            fetch('app.php?resource=appointments&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#appointment-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(appointment => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${appointment.appointment_id}</td>
+                                    <td class="border p-2">${appointment.patient_name}</td>
+                                    <td class="border p-2">${appointment.doctor_name}</td>
+                                    <td class="border p-2">${appointment.department_name}</td>
+                                    <td class="border p-2">${appointment.appointment_date}</td>
+                                    <td class="border p-2">${appointment.status}</td>
+                                    <td class="border p-2">${appointment.reason || ''}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching appointments:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchMedicalRecords() {
+            fetch('app.php?resource=medical_records&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#medical-record-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(record => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${record.record_id}</td>
+                                    <td class="border p-2">${record.patient_name}</td>
+                                    <td class="border p-2">${record.doctor_name}</td>
+                                    <td class="border p-2">${record.visit_date}</td>
+                                    <td class="border p-2">${record.diagnosis || ''}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching medical records:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchBilling() {
+            fetch('app.php?resource=billing&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#billing-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(bill => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${bill.bill_id}</td>
+                                    <td class="border p-2">${bill.patient_name}</td>
+                                    <td class="border p-2">${bill.total_amount}</td>
+                                    <td class="border p-2">${bill.payment_status}</td>
+                                    <td class="border p-2">${bill.bill_date}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching billing:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchInventory() {
+            fetch('app.php?resource=inventory&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#inventory-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(item => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${item.item_id}</td>
+                                    <td class="border p-2">${item.item_name}</td>
+                                    <td class="border p-2">${item.item_type}</td>
+                                    <td class="border p-2">${item.quantity}</td>
+                                    <td class="border p-2">${item.unit_price}</td>
+                                    <td class="border p-2">${item.expiry_date || 'N/A'}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching inventory:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchStaff() {
+            fetch('app.php?resource=staff&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#staff-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(staff => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${staff.staff_id}</td>
+                                    <td class="border p-2">${staff.first_name} ${staff.last_name}</td>
+                                    <td class="border p-2">${staff.role}</td>
+                                    <td class="border p-2">${staff.email}</td>
+                                    <td class="border p-2">${staff.phone || ''}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching staff:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchRooms() {
+            fetch('app.php?resource=rooms&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#room-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(room => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${room.room_id}</td>
+                                    <td class="border p-2">${room.room_number}</td>
+                                    <td class="border p-2">${room.room_type}</td>
+                                    <td class="border p-2">${room.department_name || 'N/A'}</td>
+                                    <td class="border p-2">${room.status}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching rooms:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function fetchAdmissions() {
+            fetch('app.php?resource=admissions&action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tbody = document.querySelector('#admission-table tbody');
+                        tbody.innerHTML = '';
+                        data.data.forEach(admission => {
+                            const row = `
+                                <tr>
+                                    <td class="border p-2">${admission.admission_id}</td>
+                                    <td class="border p-2">${admission.patient_name}</td>
+                                    <td class="border p-2">${admission.room_number}</td>
+                                    <td class="border p-2">${admission.doctor_name}</td>
+                                    <td class="border p-2">${admission.admission_date}</td>
+                                    <td class="border p-2">${admission.discharge_date || 'N/A'}</td>
+                                </tr>
+                            `;
+                            tbody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('Error fetching admissions:', data.message);
+                    }
+                })
+                .catch(error => console.error('Fetch error:', error));
+        }
+
+        function addPatient() {
+            const patient = {
+                first_name: document.getElementById('patient-first-name').value.trim(),
+                last_name: document.getElementById('patient-last-name').value.trim(),
+                date_of_birth: document.getElementById('patient-dob').value,
+                gender: document.getElementById('patient-gender').value,
+                email: document.getElementById('patient-email').value.trim(),
+                phone: document.getElementById('patient-phone').value.trim(),
+                address: document.getElementById('patient-address').value.trim(),
+                blood_group: document.getElementById('patient-blood-group').value,
+                emergency_contact: document.getElementById('patient-emergency-contact').value.trim()
+            };
+
+            if (!patient.first_name || !patient.date_of_birth || !patient.gender) {
+                alert('Please fill all required fields (First Name, DOB, Gender)');
+                return;
+            }
+
+            fetch('app.php?resource=patients&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(patient)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Patient added successfully');
+                        document.querySelectorAll('#patients input, #patients select').forEach(input => input.value = '');
+                        fetchPatients();
+                    } else {
+                        console.error('Error adding patient:', data.message);
+                        alert('Error adding patient: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding patient: Network error');
+                });
+        }
+
+        function addDoctor() {
+            const doctor = {
+                first_name: document.getElementById('doctor-first-name').value.trim(),
+                last_name: document.getElementById('doctor-last-name').value.trim(),
+                email: document.getElementById('doctor-email').value.trim(),
+                phone: document.getElementById('doctor-phone').value.trim(),
+                specialty: document.getElementById('doctor-specialty').value.trim(),
+                department_id: document.getElementById('doctor-department').value
+            };
+
+            if (!doctor.first_name || !doctor.last_name || !doctor.email) {
+                alert('Please fill all required fields (First Name, Last Name, Email)');
+                return;
+            }
+
+            fetch('app.php?resource=doctors&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(doctor)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Doctor added successfully');
+                        document.querySelectorAll('#doctors input, #doctors select').forEach(input => input.value = '');
+                        fetchDoctors();
+                    } else {
+                        console.error('Error adding doctor:', data.message);
+                        alert('Error adding doctor: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding doctor: Network error');
+                });
+        }
+
+        function addAppointment() {
+            const appointment = {
+                patient_id: document.getElementById('appointment-patient').value,
+                doctor_id: document.getElementById('appointment-doctor').value,
+                department_id: document.getElementById('appointment-department').value,
+                appointment_date: document.getElementById('appointment-date').value,
+                status: document.getElementById('appointment-status').value,
+                reason: document.getElementById('appointment-reason').value.trim()
+            };
+
+            if (!appointment.patient_id || !appointment.doctor_id || !appointment.department_id || !appointment.appointment_date) {
+                alert('Please fill all required fields (Patient, Doctor, Department, Date)');
+                return;
+            }
+
+            fetch('app.php?resource=appointments&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(appointment)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Appointment added successfully');
+                        document.querySelectorAll('#appointments input, #appointments select').forEach(input => input.value = '');
+                        fetchAppointments();
+                    } else {
+                        console.error('Error adding appointment:', data.message);
+                        alert('Error adding appointment: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding appointment: Network error');
+                });
+        }
+
+        function addMedicalRecord() {
+            const record = {
+                patient_id: document.getElementById('medical-record-patient').value,
+                doctor_id: document.getElementById('medical-record-doctor').value,
+                visit_date: document.getElementById('medical-record-visit-date').value,
+                diagnosis: document.getElementById('medical-record-diagnosis').value.trim()
+            };
+
+            if (!record.patient_id || !record.doctor_id || !record.visit_date) {
+                alert('Please fill all required fields (Patient, Doctor, Visit Date)');
+                return;
+            }
+
+            fetch('app.php?resource=medical_records&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(record)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Medical record added successfully');
+                        document.querySelectorAll('#medical_records input, #medical_records select').forEach(input => input.value = '');
+                        fetchMedicalRecords();
+                    } else {
+                        console.error('Error adding medical record:', data.message);
+                        alert('Error adding medical record: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding medical record: Network error');
+                });
+        }
+
+        function addBilling() {
+            const bill = {
+                patient_id: document.getElementById('billing-patient').value,
+                total_amount: document.getElementById('billing-amount').value,
+                payment_status: document.getElementById('billing-payment-status').value,
+                bill_date: document.getElementById('billing-date').value
+            };
+
+            if (!bill.patient_id || !bill.total_amount || !bill.bill_date) {
+                alert('Please fill all required fields (Patient, Amount, Bill Date)');
+                return;
+            }
+
+            fetch('app.php?resource=billing&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bill)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Bill added successfully');
+                        document.querySelectorAll('#billing input, #billing select').forEach(input => input.value = '');
+                        fetchBilling();
+                    } else {
+                        console.error('Error adding bill:', data.message);
+                        alert('Error adding bill: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding bill: Network error');
+                });
+        }
+
+        function addInventory() {
+            const item = {
+                item_name: document.getElementById('inventory-name').value.trim(),
+                item_type: document.getElementById('inventory-type').value.trim(),
+                quantity: document.getElementById('inventory-quantity').value,
+                unit_price: document.getElementById('inventory-unit-price').value,
+                expiry_date: document.getElementById('inventory-expiry-date').value
+            };
+
+            if (!item.item_name || !item.quantity || !item.unit_price) {
+                alert('Please fill all required fields (Item Name, Quantity, Unit Price)');
+                return;
+            }
+
+            fetch('app.php?resource=inventory&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(item)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Inventory item added successfully');
+                        document.querySelectorAll('#inventory input, #inventory select').forEach(input => input.value = '');
+                        fetchInventory();
+                    } else {
+                        console.error('Error adding inventory item:', data.message);
+                        alert('Error adding inventory item: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding inventory item: Network error');
+                });
+        }
+
+        function addStaff() {
+            const staff = {
+                first_name: document.getElementById('staff-first-name').value.trim(),
+                last_name: document.getElementById('staff-last-name').value.trim(),
+                email: document.getElementById('staff-email').value.trim(),
+                phone: document.getElementById('staff-phone').value.trim(),
+                role: document.getElementById('staff-role').value.trim()
+            };
+
+            if (!staff.first_name || !staff.last_name || !staff.email || !staff.role) {
+                alert('Please fill all required fields (First Name, Last Name, Email, Role)');
+                return;
+            }
+
+            fetch('app.php?resource=staff&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(staff)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Staff added successfully');
+                        document.querySelectorAll('#staff input, #staff select').forEach(input => input.value = '');
+                        fetchStaff();
+                    } else {
+                        console.error('Error adding staff:', data.message);
+                        alert('Error adding staff: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding staff: Network error');
+                });
+        }
+
+        function addRoom() {
+            const room = {
+                room_number: document.getElementById('room-number').value.trim(),
+                room_type: document.getElementById('room-type').value.trim(),
+                department_id: document.getElementById('room-department').value,
+                status: document.getElementById('room-status').value
+            };
+
+            if (!room.room_number || !room.room_type || !room.status) {
+                alert('Please fill all required fields (Room Number, Room Type, Status)');
+                return;
+            }
+
+            fetch('app.php?resource=rooms&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(room)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Room added successfully');
+                        document.querySelectorAll('#rooms input, #rooms select').forEach(input => input.value = '');
+                        fetchRooms();
+                    } else {
+                        console.error('Error adding room:', data.message);
+                        alert('Error adding room: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding room: Network error');
+                });
+        }
+
+        function addAdmission() {
+            const admission = {
+                patient_id: document.getElementById('admission-patient').value,
+                room_id: document.getElementById('admission-room').value,
+                doctor_id: document.getElementById('admission-doctor').value,
+                admission_date: document.getElementById('admission-date').value
+            };
+
+            if (!admission.patient_id || !admission.room_id || !admission.doctor_id || !admission.admission_date) {
+                alert('Please fill all required fields (Patient, Room, Doctor, Admission Date)');
+                return;
+            }
+
+            fetch('app.php?resource=admissions&action=add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(admission)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Admission added successfully');
+                        document.querySelectorAll('#admissions input, #admissions select').forEach(input => input.value = '');
+                        fetchAdmissions();
+                    } else {
+                        console.error('Error adding admission:', data.message);
+                        alert('Error adding admission: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error adding admission: Network error');
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('dashboard');
+        });
+    </script>
+</body>
+</html>

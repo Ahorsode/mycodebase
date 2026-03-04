@@ -1,0 +1,44 @@
+{
+    "students": [
+        {
+            "id": "224IT02001301",
+            "name": "Stephen Kwasi Asenso",
+            "department": "Computer Science",
+            "program": "Information Technology",
+            "course": "Procedural Programming",
+            "paid": true
+        },
+        {
+            "id": "123534",
+            "name": "Asenso Kwasi Stephen",
+            "department": "SC",
+            "program": "PP",
+            "course": "IT",
+            "paid": true
+        },
+        {
+            "id": "1234",
+            "name": "Ghana",
+            "department": "CS",
+            "program": "IT",
+            "course": "PP",
+            "paid": true
+        },
+        {
+            "id": "224IT20010011",
+            "name": "Priscilla Aquaisie",
+            "department": "Computer Science",
+            "program": "Coputer Science",
+            "course": "Procedural Programming",
+            "paid": true
+        },
+        {
+            "id": "224IT020012",
+            "name": "Florence Adomako",
+            "department": "Computer Science",
+            "program": "Information Technology",
+            "course": "Procedural Programming",
+            "paid": false
+        }
+    ]
+}

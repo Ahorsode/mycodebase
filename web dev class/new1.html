@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CSS Pseudo-Selectors Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hover-box:hover {
+            background-color: lightblue;
+        }
+        a:link {
+            color: blue;
+        }
+        #link2:active {
+            color: red;
+        }
+        #link1:visited {
+            color: purple;
+        }
+        .list li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+        .first-line::first-line {
+            color: orange;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>:hover</h2>
+    <div class="hover-box" style="padding: 10px; border: 1px solid black;">Hover over me!</div>
+
+    <h2>:link & :visited</h2>
+    <a id="link1" href="https://example.com">Click this link</a>
+    <p>(Unvisited links are blue, visited links are purple.)</p>
+
+    <h2>:active</h2>
+    <a id="link2" href="https://example.com">Click and hold this link</a>
+    <p>(Link turns red when clicked.)</p>
+
+    <h2>:first-child</h2>
+    <ul class="list">
+        <li>First item</li>
+        <li>Second item</li>
+        <li>Third item</li>
+    </ul>
+
+    <h2>::first-line</h2>
+    <p class="first-line">This is a paragraph. The first line will be orange and bold. The rest of the text remains normal.</p>
+
+</body>
+</html>

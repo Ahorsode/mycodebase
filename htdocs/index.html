@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .dashboard { background-color: #439fbd; padding: 100px; border-radius: 360px; box-shadow: 0 0 80px rgba(0,0,0,0.1); text-align: center; }
+        .options { display: flex; justify-content: space-around; margin-bottom: 50px; }
+        .options a { text-decoration: none; color: white; background-color: #007BFF; padding: 20px 20px; border-radius: 30px; }
+        .options a:hover { background-color: #0056b3; }
+        .form-container { display: none; }
+        .form-container.active { display: block; }
+        .form-container form { display: flex; flex-direction: column; align-items: center; }
+        .form-container input { margin-bottom: 10px; padding: 10px; width: 80%; max-width: 300px; }
+        .form-container button { padding: 10px 20px; background-color: #e4a654; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    
+    </h1>
+    <div class="dashboard">
+         <h1>GROUP 2 School Management System </h1> 
+         <div class="options"> 
+            <a href="#students" onclick="showForm('students')">Students</a>
+            <a href="#admin" onclick="showForm('admin')">Admin</a>
+            <a href="#staff" onclick="showForm('staff')">Staff</a>
+         </div> <div id="students" class="form-container"> 
+            <h2>Student Login</h2> 
+            <form method="POST" action="login.php?type=student"> 
+                <input type="text" id="studentName" name="username" placeholder="Enter your name" required>
+                <input type="text" id="studentID" name="id" placeholder="Enter your ID" required> 
+                <button type="submit">Submit</button> 
+            </form>
+         </div> <div id="admin" class="form-container"> 
+            <h2>Admin Login</h2> <form method="POST" action="login.php?type=admin"> 
+                <input type="text" id="adminName" name="username" placeholder="Enter your name" required> 
+                <input type="text" id="adminID" name="id" placeholder="Enter your ID" required> 
+                <button type="submit">Submit</button> 
+            </form> 
+        </div> <div id="staff" class="form-container"> 
+            <h2>Staff Login</h2> 
+            <form method="POST" action="login.php?type=staff"> 
+                <input type="text" id="staffName" name="username" placeholder="Enter your name" required> 
+                <input type="text" id="staffID" name="id" placeholder="Enter your ID" required> 
+                <button type="submit">Submit</button> 
+            </form> 
+        </div> 
+    </div> 
+    <script>
+         function showForm(formId) { 
+             document.querySelectorAll('.form-container').forEach(container => {
+                container.classList.remove('active');
+             });
+            document.getElementById(formId).classList.add('active'); 
+         } </script> 
+</body> 
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live System Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        .test-box {
+            background: #16213e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .pass { background: #22c55e; color: white; }
+        .fail { background: #ef4444; color: white; }
+        .pending { background: #f59e0b; color: white; }
+        button {
+            background: #d4af37;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+        button:hover { background: #c49b2e; }
+        pre {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        h1 { color: #d4af37; }
+        h3 { color: #d4af37; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <h1>🎉 Prestige Events - Live System Test</h1>
+    
+    <div class="test-box">
+        <h3>Test 1: Backend Health Check</h3>
+        <button onclick="testHealth()">Run Test</button>
+        <span id="health-status" class="status pending">PENDING</span>
+        <pre id="health-result">Click "Run Test" to check backend health</pre>
+    </div>
+
+    <div class="test-box">
+        <h3>Test 2: Get Events</h3>
+        <button onclick="testEvents()">Run Test</button>
+        <span id="events-status" class="status pending">PENDING</span>
+        <pre id="events-result">Click "Run Test" to load events</pre>
+    </div>
+
+    <div class="test-box">
+        <h3>Test 3: User Registration</h3>
+        <button onclick="testRegistration()">Run Test</button>
+        <span id="register-status" class="status pending">PENDING</span>
+        <pre id="register-result">Click "Run Test" to test registration</pre>
+    </div>
+
+    <div class="test-box">
+        <h3>Quick Actions</h3>
+        <button onclick="window.location.href='frontend/public/index.html'">Open Main App</button>
+        <button onclick="window.location.href='frontend/public/register.html'">Open Registration</button>
+        <button onclick="window.location.href='frontend/public/login.html'">Open Login</button>
+        <button onclick="runAllTests()">Run All Tests</button>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        async function testHealth() {
+            const statusEl = document.getElementById('health-status');
+            const resultEl = document.getElementById('health-result');
+            
+            statusEl.textContent = 'TESTING...';
+            statusEl.className = 'status pending';
+            
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (response.ok && data.status === 'healthy') {
+                    statusEl.textContent = 'PASS ✓';
+                    statusEl.className = 'status pass';
+                    resultEl.textContent = JSON.stringify(data, null, 2);
+                } else {
+                    statusEl.textContent = 'FAIL ✗';
+                    statusEl.className = 'status fail';
+                    resultEl.textContent = 'Backend is not healthy:\n' + JSON.stringify(data, null, 2);
+                }
+            } catch (error) {
+                statusEl.textContent = 'FAIL ✗';
+                statusEl.className = 'status fail';
+                resultEl.textContent = 'Error: ' + error.message + '\n\nMake sure backend is running on port 8000';
+            }
+        }
+
+        async function testEvents() {
+            const statusEl = document.getElementById('events-status');
+            const resultEl = document.getElementById('events-result');
+            
+            statusEl.textContent = 'TESTING...';
+            statusEl.className = 'status pending';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/events`);
+                const data = await response.json();
+                
+                if (response.ok && data.events) {
+                    statusEl.textContent = 'PASS ✓';
+                    statusEl.className = 'status pass';
+                    resultEl.textContent = `Found ${data.events.length} events (Total: ${data.total})\n\n` + 
+                                          JSON.stringify(data.events.slice(0, 2), null, 2);
+                } else {
+                    statusEl.textContent = 'FAIL ✗';
+                    statusEl.className = 'status fail';
+                    resultEl.textContent = 'Failed to load events:\n' + JSON.stringify(data, null, 2);
+                }
+            } catch (error) {
+                statusEl.textContent = 'FAIL ✗';
+                statusEl.className = 'status fail';
+                resultEl.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function testRegistration() {
+            const statusEl = document.getElementById('register-status');
+            const resultEl = document.getElementById('register-result');
+            
+            statusEl.textContent = 'TESTING...';
+            statusEl.className = 'status pending';
+            
+            const testUser = {
+                username: 'test_' + Date.now(),
+                email: 'test_' + Date.now() + '@example.com',
+                password: 'Test1234',
+                role: 'attendee'
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testUser)
+                });
+                
+                const data = await response.json();
+                
+                if (response.status === 201) {
+                    statusEl.textContent = 'PASS ✓';
+                    statusEl.className = 'status pass';
+                    resultEl.textContent = 'Registration successful!\n\n' + 
+                                          'Test user created:\n' +
+                                          JSON.stringify(data, null, 2);
+                } else {
+                    statusEl.textContent = 'FAIL ✗';
+                    statusEl.className = 'status fail';
+                    resultEl.textContent = 'Registration failed:\n' + JSON.stringify(data, null, 2);
+                }
+            } catch (error) {
+                statusEl.textContent = 'FAIL ✗';
+                statusEl.className = 'status fail';
+                resultEl.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function runAllTests() {
+            await testHealth();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testEvents();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testRegistration();
+        }
+
+        // Auto-run tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(runAllTests, 500);
+        });
+    </script>
+</body>
+</html>

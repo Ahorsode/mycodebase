@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="display-4">Hospital Management System</h1>
+        <p class="lead">Comprehensive solution for managing hospital operations</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <h5 class="card-title">Doctors</h5>
+                <p class="card-text">Manage doctor information, specialties, and schedules.</p>
+                <a href="{{ url_for('doctors') }}" class="btn btn-light">View Doctors</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <h5 class="card-title">Patients</h5>
+                <p class="card-text">Manage patient records and medical history.</p>
+                <a href="{{ url_for('patients') }}" class="btn btn-light">View Patients</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-info h-100">
+            <div class="card-body">
+                <h5 class="card-title">Appointments</h5>
+                <p class="card-text">Schedule and manage patient appointments.</p>
+                <a href="{{ url_for('appointments') }}" class="btn btn-light">View Appointments</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-2">
+    <div class="col-md-6 mb-4">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body">
+                <h5 class="card-title">Medical Records</h5>
+                <p class="card-text">Access and update patient medical records.</p>
+                <a href="{{ url_for('medical_records') }}" class="btn btn-light">View Records</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body">
+                <h5 class="card-title">Billing</h5>
+                <p class="card-text">Manage patient billing and payments.</p>
+                <a href="{{ url_for('billing') }}" class="btn btn-light">View Billing</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

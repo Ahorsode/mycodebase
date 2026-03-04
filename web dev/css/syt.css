@@ -1,0 +1,76 @@
+*{ 
+    margin: 0;
+    padding: 0;
+
+}
+body{
+    background-image: url('/image/pexels-candid-flaneur-175964800-30877558.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+nav{
+
+    display: flex;
+    background-color: rgb(64, 144, 144);
+    height: 10vh;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.who{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+
+
+}
+
+.who a{
+
+    text-decoration: none;
+    color: rgb(18, 18, 18);
+}
+.who a:hover{
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    transition: 0.5s;
+}
+.boi h1{
+    color: blueviolet;
+    font-size: 50px;
+
+
+}
+
+.boi p{
+    color: white;
+
+
+}
+
+.one img{
+    width:400px;
+    height:auto;
+    border-radius: 100px;
+    
+}
+ .two{
+    display: contents;
+    align-items: center;
+    justify-content: center;
+
+ }
+
+
+.new h1{
+
+    color: #901515;
+}
+
+
+
+
+

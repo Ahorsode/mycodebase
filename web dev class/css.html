@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pseudo Selectors</title>
+</head>
+<body>
+
+  <h1>Pseudo-elements & Pseudo-classes Demonstration</h1>
+
+  <h2>Hover</h2>
+  <p>Hover is a pseudo-class that styles an element when hovered</p>
+  <div class="hover">Hover effect(move the cursor over it)!</div>
+  <style>
+    .hover:hover {
+      background-color: #007BFF;
+    }
+  </style>
+
+
+  <h2>Link</h2>
+  <p>The link pseudo-class styles unvisited links.</p>
+  <a class="link" href="https://url_linkexample.com" target="_blank">Pseudo-elements.com</a>
+  <style>
+    .link:link {
+      color: rgb(10, 109, 201);
+    }
+  </style>
+
+
+  <h2>Active</h2>
+  <p>The active pseudo-class applies when the element is being clicked/activated.</p>
+  <a class="active" href="#">Click and hold </a>
+  <style>
+    .active:active {
+      color: red;
+      font-weight: bold;
+      font-style: italic;
+    }
+  </style>
+
+
+  <h2>First-child</h2>
+  <p>The first-child pseudo-class targets the first child of its parent.</p>
+  <div class="first-child">
+    <p>First paragraph (styled).</p>
+    <p>Second paragraph (not styled).</p>
+  </div>
+  <style>
+    .first-child p:first-child {
+      color: rgb(250, 183, 0);
+      font-style: italic;
+      font-size: large;
+    }
+  </style>
+
+
+  <h2>Visited</h2>
+  <p>The visited pseudo-class styles links you've already clicked on or visited.</p>
+  <a class="visited" href="https://www.wikipedia.org" target="_blank">Visited Link (click me)</a>
+  <style>
+    .visited:visited {
+      color: purple;
+    }
+  </style>
+
+
+  <h2>First-line</h2>
+  <p>The first-line pseudo-element styles only the first line of a block of text.</p>
+  <p class="first-line">
+    This is the first line of this paragraph that demontrate on how the first-line pseudo-element works.
+    It will be styled differently from the rest of the text.lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+  </p>
+  <style>
+    .first-line:first-line {
+      font-weight: bold;
+      color: darkblue;
+      text-transform: uppercase;
+    }
+  </style>
+
+</body>
+</html>
